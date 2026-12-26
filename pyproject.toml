@@ -16,6 +16,8 @@ dependencies = [
     "requests",
     "jupyter",
     "ipykernel",
+    "polars",
+    "scikit-learn>=1.10.0",
 ]
 
 [tool.dg]
