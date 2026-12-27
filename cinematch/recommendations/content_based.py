@@ -4,3 +4,20 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from db import get_engine
+engine = get_engine()
+
+with engine.connect() as connection:
+    movies = pl.read_database(
+        "SELECT tmdb_id, title, search_text FROM gold.movie_features",
+        connection
+    )
+
+    tv_shows = pl.read_database(
+        "SELECT tmdb_id, name, search_text FROM gold.tv_show_features",
+        connection
+    )
+
+engine.dispose()
+
+print("Movies:", movies.shape)
+print("TV Shows:", tv_shows.shape)
