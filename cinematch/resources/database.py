@@ -1,7 +1,8 @@
+
 from dagster import ConfigurableResource
 from sqlalchemy import Engine
 
-from notebooks.common import get_engine
+from db import get_engine
 
 
 class PostgresResource(ConfigurableResource):
