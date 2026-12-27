@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import pandas as pd
+import polars as pl
 import numpy as np
 from dotenv import load_dotenv
 import requests
