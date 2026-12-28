@@ -67,6 +67,17 @@ def get_similar_movies(movie_id, top_n=10):
 
     return recomendations
 
+# Testing
+
+test_movie_id = movies["tmdb_id"][0]
+
+recommendations = get_similar_movies(
+    movie_id=test_movie_id,
+    top_n=10
+)
+
+print(recommendations)
+
 
 
 
