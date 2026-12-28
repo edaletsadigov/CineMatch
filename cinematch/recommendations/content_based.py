@@ -42,3 +42,5 @@ tfidf = TfidfVectorizer(
 
 # Creat TF-IDF matrix
 
+movie_tfidf = tfidf.fit_transform(movies['search_text'].to_list())
+
