@@ -44,6 +44,44 @@ tfidf = TfidfVectorizer(
 
 movie_tfidf = tfidf.fit_transform(movies['search_text'].to_list())
 
+# For similar movies
+def get_similar_movies(movie_id, top_n=10):
+    movie_indices = movies.with_row_index('index').filter(pl.col('tmdb_id') == movie_id)['index']
+
+    if movie_indices.is_empty():
+        return pl.DataFrame()
+
+    movie_index = movie_indices[0]
+
+    similarity_scores = cosine_similarity(movie_tfidf[movie_index],movie_tfidf).flatten()
+
+    similar_indices = similarity_scores.argsort()[::-1]
+
+    similar_indices = [
+        index for index in similar_indices
+        if index != movie_index][:top_n]
+
+    recomendations = movies[similar_indices].with_columns(
+        pl.Series('similarity_score',similarity_scores[similar_indices])
+    )
+
+    return recomendations
+
+
+
+
+
+
+
+
+
+
+
+
+
 print(f'Movie TF-IDF shape:{movie_tfidf.shape}')
 print(f'Vocabulary size:{len(tfidf.vocabulary_)}')
 print(f'Matrix type:{type(movie_tfidf).__name__}')
+
+
+
