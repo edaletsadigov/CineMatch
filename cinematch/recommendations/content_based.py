@@ -1,5 +1,5 @@
 import polars as pl
-
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -37,10 +37,13 @@ tfidf = TfidfVectorizer(
     max_features= 100000,
     ngram_range=(1,2),
     min_df=2,
-    dtype='float32'
+    dtype=np.float32
 )
 
 # Creat TF-IDF matrix
 
 movie_tfidf = tfidf.fit_transform(movies['search_text'].to_list())
 
+print(f'Movie TF-IDF shape:{movie_tfidf.shape}')
+print(f'Vocabulary size:{len(tfidf.vocabulary_)}')
+print(f'Matrix type:{type(movie_tfidf).__name__}')
