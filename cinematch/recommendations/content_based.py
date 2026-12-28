@@ -71,12 +71,24 @@ def get_similar_movies(movie_id, top_n=10):
 
 test_movie_id = movies["tmdb_id"][0]
 
+test_movie = movies.filter(
+    pl.col("tmdb_id") == test_movie_id
+).select("tmdb_id", "title")
+
+print("Selected movie:")
+print(test_movie)
+
 recommendations = get_similar_movies(
     movie_id=test_movie_id,
     top_n=10
 )
 
-print(recommendations)
+print("Recommendations:")
+print(recommendations.select(
+    "tmdb_id",
+    "title",
+    "similarity_score"
+))
 
 
 
