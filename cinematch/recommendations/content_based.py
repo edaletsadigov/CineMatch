@@ -90,18 +90,6 @@ print(recommendations.select(
     "similarity_score"
 ))
 
-
-
-
-
-
-
-
-
-
-
-
-
 print(f'Movie TF-IDF shape:{movie_tfidf.shape}')
 print(f'Vocabulary size:{len(tfidf.vocabulary_)}')
 print(f'Matrix type:{type(movie_tfidf).__name__}')
