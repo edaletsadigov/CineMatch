@@ -29,3 +29,16 @@ movies  = movies.filter(
     pl.col('search_text').is_not_null()
     & (pl.col('search_text').str.strip_chars() != "")
 )
+
+# Initialize TF-IDF vectorizer
+
+tfidf = TfidfVectorizer(
+    stop_words='english',
+    max_features= 100000,
+    ngram_range=(1,2),
+    min_df=2,
+    dtype='float32'
+)
+
+# Creat TF-IDF matrix
+
