@@ -21,3 +21,11 @@ engine.dispose()
 
 print("Movies:", movies.shape)
 print("TV Shows:", tv_shows.shape)
+
+
+
+# Remove rows with empty search text
+movies  = movies.filter(
+    pl.col('search_text').is_not_null()
+    & (pl.col('search_text').str.strip_chars() != "")
+)
