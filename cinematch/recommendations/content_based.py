@@ -46,26 +46,44 @@ movie_tfidf = tfidf.fit_transform(movies['search_text'].to_list())
 
 # For similar movies
 def get_similar_movies(movie_id, top_n=10):
-    movie_indices = movies.with_row_index('index').filter(pl.col('tmdb_id') == movie_id)['index']
+    movie_indices = movies.with_row_index("index").filter(
+        pl.col("tmdb_id") == movie_id
+    )["index"]
 
     if movie_indices.is_empty():
         return pl.DataFrame()
 
     movie_index = movie_indices[0]
 
-    similarity_scores = cosine_similarity(movie_tfidf[movie_index],movie_tfidf).flatten()
+    if top_n < 1:
+        raise ValueError("top_n must be greater than 0")
 
-    similar_indices = similarity_scores.argsort()[::-1]
+    similarity_scores = cosine_similarity(
+        movie_tfidf[movie_index],
+        movie_tfidf
+    ).flatten()
 
-    similar_indices = [
-        index for index in similar_indices
-        if index != movie_index][:top_n]
+    similarity_scores[movie_index] = -1.0
 
-    recomendations = movies[similar_indices].with_columns(
-        pl.Series('similarity_score',similarity_scores[similar_indices])
+    top_n = min(top_n, len(movies) - 1)
+
+    top_indices = np.argpartition(
+        similarity_scores,
+        -top_n
+    )[-top_n:]
+
+    top_indices = top_indices[
+        np.argsort(similarity_scores[top_indices])[::-1]
+    ]
+
+    recommendations = movies[top_indices].with_columns(
+        pl.Series(
+            "similarity_score",
+            similarity_scores[top_indices]
+        )
     )
 
-    return recomendations
+    return recommendations
 
 # Testing
 
