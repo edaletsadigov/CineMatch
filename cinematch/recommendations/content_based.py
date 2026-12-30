@@ -124,7 +124,11 @@ tv_tfidf = TfidfVectorizer(
     dtype=np.float32
 )
 
+# Create tv show TF-IDF matrix
+tv_tfidf_matrix = tv_tfidf.fit_transform(tv_shows['search_text'].to_list())
 
+print(f'Tv show TF-IDF shape:{tv_tfidf_matrix.shape}')
+print(f'Tv show vocabulary size:{len(tv_tfidf.vocabulary_)}')
 
 
 
