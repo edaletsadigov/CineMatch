@@ -112,5 +112,10 @@ print(f'Movie TF-IDF shape:{movie_tfidf.shape}')
 print(f'Vocabulary size:{len(tfidf.vocabulary_)}')
 print(f'Matrix type:{type(movie_tfidf).__name__}')
 
+# Remove rows with empty search text
+tv_shows = tv_shows.filter(pl.col('search_text').is_not_null() & (pl.col('search_text').str.strip_chars() !=""))
+
+
+
 
 
