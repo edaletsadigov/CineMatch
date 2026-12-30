@@ -115,6 +115,16 @@ print(f'Matrix type:{type(movie_tfidf).__name__}')
 # Remove rows with empty search text
 tv_shows = tv_shows.filter(pl.col('search_text').is_not_null() & (pl.col('search_text').str.strip_chars() !=""))
 
+# Initialize tv show TF-IDF vectorizer
+tv_tfidf = TfidfVectorizer(
+    stop_words='english',
+    max_features=100000,
+    ngram_range=(1,2),
+    min_df=2,
+    dtype=np.float32
+)
+
+
 
 
 
