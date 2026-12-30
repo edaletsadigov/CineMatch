@@ -130,6 +130,86 @@ tv_tfidf_matrix = tv_tfidf.fit_transform(tv_shows['search_text'].to_list())
 print(f'Tv show TF-IDF shape:{tv_tfidf_matrix.shape}')
 print(f'Tv show vocabulary size:{len(tv_tfidf.vocabulary_)}')
 
+# For similar TV Shows
+def get_similar_tv_shows(show_id, top_n=10):
 
+    show_indices = tv_shows.with_row_index("index").filter(
+        pl.col("tmdb_id") == show_id
+    )["index"]
+
+    if show_indices.is_empty():
+        return pl.DataFrame()
+
+    show_index = show_indices[0]
+
+    if top_n < 1:
+        raise ValueError("top_n must be greater than 0")
+
+    similarity_scores = cosine_similarity(
+        tv_tfidf_matrix[show_index],
+        tv_tfidf_matrix
+    ).flatten()
+
+    similarity_scores[show_index] = -1.0
+
+    top_n = min(top_n, len(tv_shows) - 1)
+
+    top_indices = np.argpartition(
+        similarity_scores,
+        -top_n
+    )[-top_n:]
+
+    top_indices = top_indices[
+        np.argsort(similarity_scores[top_indices])[::-1]
+    ]
+
+    recommendations = tv_shows[top_indices].with_columns(
+        pl.Series(
+            "similarity_score",
+            similarity_scores[top_indices]
+        )
+    )
+
+    return recommendations
+def get_similar_tv_shows(show_id, top_n=10):
+
+    show_indices = tv_shows.with_row_index("index").filter(
+        pl.col("tmdb_id") == show_id
+    )["index"]
+
+    if show_indices.is_empty():
+        return pl.DataFrame()
+
+    show_index = show_indices[0]
+
+    if top_n < 1:
+        raise ValueError("top_n must be greater than 0")
+
+    similarity_scores = cosine_similarity(
+        tv_tfidf_matrix[show_index],
+        tv_tfidf_matrix
+    ).flatten()
+
+    similarity_scores[show_index] = -1.0
+
+    top_n = min(top_n, len(tv_shows) - 1)
+
+    top_indices = np.argpartition(
+        similarity_scores,
+        -top_n
+    )[-top_n:]
+
+    top_indices = top_indices[
+        np.argsort(similarity_scores[top_indices])[::-1]
+    ]
+
+    recommendations = tv_shows[top_indices].with_columns(
+        pl.Series(
+            "similarity_score",
+            similarity_scores[top_indices]
+        )
+    )
+
+    return recommendations
 
 
