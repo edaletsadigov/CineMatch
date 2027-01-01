@@ -185,3 +185,8 @@ recommendations = get_similar_tv_shows(show_id=test_show_id,top_n=10)
 
 print('TV Show recomendations:')
 print(recommendations.select('tmdb_id','name','similarity_score'))
+
+
+# inpsect movie search text
+print(movies.select('tmdb_id','title','search_text').head(5))
+
