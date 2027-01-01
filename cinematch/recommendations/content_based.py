@@ -190,3 +190,14 @@ print(recommendations.select('tmdb_id','name','similarity_score'))
 # inpsect movie search text
 print(movies.select('tmdb_id','title','search_text').head(5))
 
+# inpect tv show search text
+print(tv_shows.select('tmdb_id','name','search_text').head(5))
+
+# Inspect language distribution
+
+print(
+    movies.group_by("search_text")
+    .len()
+    .sort("len", descending=True)
+    .head(5)
+)
